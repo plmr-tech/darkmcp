@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.2
+
+- Onion sites with self-signed HTTPS now open.
+- Clearnet certificates are still verified.
+- Search results drop engine navigation links.
+
 ## 0.0.1
 
 - Windows service with Tor 0.4.9.17 built in.

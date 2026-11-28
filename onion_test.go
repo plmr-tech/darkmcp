@@ -106,3 +106,15 @@ func TestMCP(t *testing.T) {
 		t.Errorf("foreign origin status = %d", w.Code)
 	}
 }
+
+func TestResultLinksDropsNavigation(t *testing.T) {
+	var b strings.Builder
+	for i := 0; i < 8; i++ {
+		b.WriteString(`<a href="http://dir.onion/cat` + string(rune('a'+i)) + `">Category</a>`)
+	}
+	b.WriteString(`<a href="http://forum.onion/">Real forum</a><a href="http://forum.onion/">forum.onion</a>`)
+	got := resultLinks([]byte(b.String()), "engine.onion")
+	if len(got) != 2 || got[0].href != "http://forum.onion" {
+		t.Errorf("resultLinks = %+v", got)
+	}
+}

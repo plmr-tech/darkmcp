@@ -2,6 +2,8 @@ package main
 
 import (
 	"context"
+	"crypto/tls"
+	"crypto/x509"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -47,8 +49,26 @@ func torClient(timeout time.Duration) *http.Client {
 		Timeout: timeout,
 		Transport: &http.Transport{
 			DialContext: d.(proxy.ContextDialer).DialContext,
+			TLSClientConfig: &tls.Config{
+				InsecureSkipVerify: true,
+				VerifyConnection:   verifyUnlessOnion,
+			},
 		},
 	}
+}
+
+// An onion address already authenticates the server, and onion sites
+// usually serve self-signed certificates, so only clearnet hosts are verified.
+func verifyUnlessOnion(cs tls.ConnectionState) error {
+	if strings.HasSuffix(cs.ServerName, ".onion") {
+		return nil
+	}
+	opts := x509.VerifyOptions{DNSName: cs.ServerName, Intermediates: x509.NewCertPool()}
+	for _, c := range cs.PeerCertificates[1:] {
+		opts.Intermediates.AddCert(c)
+	}
+	_, err := cs.PeerCertificates[0].Verify(opts)
+	return err
 }
 
 func get(ctx context.Context, c *http.Client, u string) ([]byte, error) {
@@ -132,10 +152,9 @@ func search(ctx context.Context, query string, limit int) []result {
 			if err != nil {
 				return
 			}
-			host := hostOf(e.URL)
-			for _, l := range parseLinks(body) {
-				u := resultURL(l.href, host)
-				if u == "" || len([]rune(l.text)) < 4 || !isSafe(l.text+" "+u) {
+			for _, l := range resultLinks(body, hostOf(e.URL)) {
+				u := l.href
+				if len([]rune(l.text)) < 4 || !isSafe(l.text+" "+u) {
 					continue
 				}
 				mu.Lock()
@@ -188,6 +207,28 @@ func resultURL(href, engineHost string) string {
 }
 
 type link struct{ href, text string }
+
+// maxHostLinks separates results from navigation: a result links its host
+// once or twice, while engines link their own sister sites on every row.
+const maxHostLinks = 5
+
+func resultLinks(body []byte, engineHost string) []link {
+	var out []link
+	count := map[string]int{}
+	for _, l := range parseLinks(body) {
+		if u := resultURL(l.href, engineHost); u != "" {
+			out = append(out, link{href: u, text: l.text})
+			count[hostOf(u)]++
+		}
+	}
+	kept := out[:0]
+	for _, l := range out {
+		if count[hostOf(l.href)] <= maxHostLinks {
+			kept = append(kept, l)
+		}
+	}
+	return kept
+}
 
 func parseLinks(body []byte) []link {
 	doc, err := html.Parse(strings.NewReader(string(body)))
