@@ -23,10 +23,10 @@ echo [+] go vet
 go vet ./... || goto :error
 echo [+] go test
 go test ./... || goto :error
-echo [+] Building onion.exe %VERSION%
+echo [+] Building darkmcp.exe %VERSION%
 set CGO_ENABLED=0
-go build -trimpath -ldflags "-s -w -X main.version=%VERSION%" -o onion.exe . || goto :error
-echo [+] Done: onion.exe
+go build -trimpath -ldflags "-s -w -X main.version=%VERSION%" -o darkmcp.exe . || goto :error
+echo [+] Done: darkmcp.exe
 exit /b 0
 
 :error

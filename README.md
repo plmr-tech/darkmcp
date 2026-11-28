@@ -1,4 +1,4 @@
-# 🧅 ONION
+# 🧅 DARKMCP
 
 ![Go](https://img.shields.io/badge/Go-1.26-00ADD8?logo=go)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-blue)
@@ -8,7 +8,7 @@
 
 Dark web search for Claude Code.
 
-One `onion.exe`, running as a Windows service.
+One `darkmcp.exe`, running as a Windows service.
 
 Tor is built into the binary.
 
@@ -60,16 +60,16 @@ It checks the archive against a pinned SHA-256.
 
 Then it runs `go vet`, the tests and the build.
 
-The result is `onion.exe`, about 17 MB.
+The result is `darkmcp.exe`, about 17 MB.
 
 ## ▶️ Install
 
-Put `onion.exe` where it will stay.
+Put `darkmcp.exe` where it will stay.
 
 Run as administrator:
 
 ```bat
-onion.exe install
+darkmcp.exe install
 ```
 
 The service starts now and on every boot.
@@ -77,7 +77,7 @@ The service starts now and on every boot.
 Add it to Claude Code once:
 
 ```bat
-claude mcp add --transport http --scope user onion http://127.0.0.1:8765/mcp
+claude mcp add --transport http --scope user darkmcp http://127.0.0.1:8765/mcp
 ```
 
 Restart Claude Code.
@@ -86,12 +86,12 @@ Restart Claude Code.
 
 | Command | What it does |
 | --- | --- |
-| `onion install` | Register and start the service |
-| `onion uninstall` | Stop and remove the service |
-| `onion start` | Start the service |
-| `onion stop` | Stop the service |
-| `onion run` | Run in the console until Ctrl+C |
-| `onion version` | Print the version |
+| `darkmcp install` | Register and start the service |
+| `darkmcp uninstall` | Stop and remove the service |
+| `darkmcp start` | Start the service |
+| `darkmcp stop` | Stop the service |
+| `darkmcp run` | Run in the console until Ctrl+C |
+| `darkmcp version` | Print the version |
 
 `run` needs no admin rights.
 
@@ -104,8 +104,8 @@ Use it to try the server without installing.
 | MCP server | `127.0.0.1:8765/mcp` |
 | Tor SOCKS | `127.0.0.1:9050` |
 | Tor control | `127.0.0.1:9051` |
-| Data folder | `%ProgramData%\onion` |
-| Service log | `onion.log` |
+| Data folder | `%ProgramData%\darkmcp` |
+| Service log | `darkmcp.log` |
 | Tor log | `tor.log` |
 
 Tor control uses cookie authentication.

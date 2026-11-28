@@ -1,4 +1,4 @@
-module github.com/plmr-tech/onion
+module github.com/plmr-tech/darkmcp
 
 go 1.26.4
 

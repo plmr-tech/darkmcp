@@ -14,8 +14,8 @@ import (
 )
 
 const (
-	serviceName = "onion"
-	displayName = "Onion"
+	serviceName = "darkmcp"
+	displayName = "DarkMCP"
 	description = "Tor-backed MCP server for searching and fetching .onion sites."
 	mcpAddr     = "127.0.0.1:8765"
 	socksAddr   = "127.0.0.1:9050"
@@ -62,7 +62,7 @@ func main() {
 }
 
 func usage() {
-	fmt.Fprintln(os.Stderr, `usage: onion <command>
+	fmt.Fprintln(os.Stderr, `usage: darkmcp <command>
 
   install     register the Windows service (run as administrator)
   uninstall   remove the Windows service
@@ -81,13 +81,13 @@ func serve(ctx context.Context) error {
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		return err
 	}
-	logFile, err := os.OpenFile(filepath.Join(dir, "onion.log"), os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o600)
+	logFile, err := os.OpenFile(filepath.Join(dir, "darkmcp.log"), os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o600)
 	if err != nil {
 		return err
 	}
 	defer logFile.Close()
 	log.SetOutput(logFile)
-	log.Printf("onion %s starting", version)
+	log.Printf("darkmcp %s starting", version)
 
 	tor := newTor(dir)
 	go tor.supervise(ctx)
@@ -106,14 +106,14 @@ func serve(ctx context.Context) error {
 	defer cancel()
 	srv.Shutdown(shutdown)
 	tor.wait()
-	log.Print("onion stopped")
+	log.Print("darkmcp stopped")
 	return nil
 }
 
 func runConsole() error {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer stop()
-	fmt.Printf("onion %s: MCP on http://%s/mcp, log in %s\n", version, mcpAddr, dataDir())
+	fmt.Printf("darkmcp %s: MCP on http://%s/mcp, log in %s\n", version, mcpAddr, dataDir())
 	return serve(ctx)
 }
 
