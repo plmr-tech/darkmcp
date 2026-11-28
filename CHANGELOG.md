@@ -1,0 +1,9 @@
+# Changelog
+
+## 0.0.1
+
+- Windows service with Tor 0.4.9.17 built in.
+- MCP server on `127.0.0.1:8765/mcp`.
+- Tools: `tor_check`, `tor_renew`, `onion_engines`, `onion_search`, `onion_fetch`.
+- Ten onion search engines.
+- Content filter for abuse material.
