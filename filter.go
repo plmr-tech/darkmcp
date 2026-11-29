@@ -43,6 +43,9 @@ func isSafe(text string) bool {
 	}
 	words := map[string]bool{}
 	for _, w := range wordRe.FindAllString(lower, -1) {
+		if strings.HasPrefix(w, "loli") || strings.HasPrefix(w, "shota") || w == "pthc" {
+			return false
+		}
 		words[w] = true
 	}
 	if words["rape"] {

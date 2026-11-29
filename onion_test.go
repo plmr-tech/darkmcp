@@ -10,13 +10,15 @@ import (
 
 func TestIsSafe(t *testing.T) {
 	cases := map[string]bool{
-		"ransomware leak site":    true,
-		"bitcoin mixer review":    true,
-		"Child Porn archive":      false,
-		"kids and child photos":   false,
-		"rape video":              false,
-		"hurtcore forum":          false,
-		"minor update to the app": true,
+		"ransomware leak site":      true,
+		"bitcoin mixer review":      true,
+		"Child Porn archive":        false,
+		"kids and child photos":     false,
+		"rape video":                false,
+		"hurtcore forum":            false,
+		"minor update to the app":   true,
+		"LoliPorn : wildest dreams": false,
+		"lollipop candy shop":       true,
 	}
 	for in, want := range cases {
 		if got := isSafe(in); got != want {

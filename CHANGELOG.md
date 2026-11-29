@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.3
+
+- Content filter also blocks words starting with loli and shota.
+
 ## 0.0.2
 
 - Onion sites with self-signed HTTPS now open.
